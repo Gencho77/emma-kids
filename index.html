@@ -3,25 +3,41 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>EMMA kids - Детски дрехи</title>
-<meta name="description" content="EMMA kids - качествени детски дрехи за момче и момиче. Поръчка лесно по номер във Viber и Messenger.">
+<title>EMMA kids – детски дрехи Mayoral и GUESS</title>
+<meta name="description" content="EMMA kids – качествени детски дрехи за момче и момиче, марки Mayoral и GUESS. Цени в евро. Поръчка лесно по номер във Viber или Messenger, доставка с Еконт / Спиди.">
 <meta name="theme-color" content="#fbe4ea">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<!-- Адресът на сайта е и тук (за Google, Facebook и Viber). При смяна на SITE_URL смени и редовете с "https://emma-kids.gencho77.workers.dev" тук, в robots.txt и в sitemap.xml. -->
+<link rel="canonical" href="https://emma-kids.gencho77.workers.dev/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="bg_BG">
+<meta property="og:site_name" content="EMMA kids">
+<meta property="og:title" content="EMMA kids – детски дрехи Mayoral и GUESS">
+<meta property="og:description" content="Избери дреха, запомни номера и поръчай във Viber или Messenger. Цени в евро.">
+<meta property="og:url" content="https://emma-kids.gencho77.workers.dev/">
+<meta property="og:image" content="https://emma-kids.gencho77.workers.dev/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="EMMA kids – детски дрехи">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"ClothingStore","name":"EMMA kids","url":"https://emma-kids.gencho77.workers.dev/","image":"https://emma-kids.gencho77.workers.dev/og-image.jpg","telephone":"+359895768252","currenciesAccepted":"EUR","paymentAccepted":"Наложен платеж","brand":[{"@type":"Brand","name":"Mayoral"},{"@type":"Brand","name":"GUESS"}]}
+</script>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23f6c9d6'/%3E%3Ctext x='32' y='42' font-size='28' text-anchor='middle' font-family='Arial' font-weight='bold' fill='%23ffffff'%3EE%3C/text%3E%3C/svg%3E">
 <style>
   :root {
     --pink: #f8d7e1;
     --pink-dark: #d9708f;
+    --pink-text: #b04a6c; /* по-тъмно розово за малък текст (четимост) */
     --blue: #d6e9f8;
     --blue-dark: #4f8fc0;
     --beige: #f7efe6;
     --beige-dark: #b89a7a;
     --text: #3d3a3a;
-    --muted: #7a7272;
+    --muted: #625a5a;
     --white: #ffffff;
-    --error: #c0392b;
-    --error-bg: #fdecea;
-    --viber: #7360f2;
-    --messenger: #0a7cff;
+    --viber: #6b57f0;
+    --messenger: #0a6fe6;
     --radius: 16px;
     --shadow: 0 4px 18px rgba(120, 90, 80, 0.10);
   }
@@ -57,7 +73,7 @@
   .motto { margin: 0; color: var(--muted); font-size: 14px; }
   .phone {
     display: inline-block; margin-top: 4px; font-weight: 700; text-decoration: none;
-    color: var(--text); background: var(--beige); padding: 4px 14px; border-radius: 999px; font-size: 15px;
+    color: var(--text); background: var(--beige); padding: 8px 16px; border-radius: 999px; font-size: 15px;
   }
 
   /* ---------- Banner ---------- */
@@ -76,24 +92,17 @@
   .gender-buttons { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
   .gender-buttons button {
     border: 2px solid transparent; background: var(--white); border-radius: 999px;
-    padding: 10px 6px; font-size: 15px; font-weight: 600; cursor: pointer; color: var(--text);
+    padding: 10px 6px; min-height: 44px; font-size: 15px; font-weight: 600; cursor: pointer; color: var(--text);
   }
   .gender-buttons button[aria-pressed="true"] { border-color: var(--beige-dark); }
   .gender-buttons button[data-gender="момиче"][aria-pressed="true"] { background: var(--pink); border-color: var(--pink-dark); }
   .gender-buttons button[data-gender="момче"][aria-pressed="true"] { background: var(--blue); border-color: var(--blue-dark); }
   .filters select, .filters input {
-    width: 100%; padding: 11px 12px; font-size: 16px; /* 16px спира zoom-а в iOS */
+    width: 100%; min-height: 44px; padding: 11px 12px; font-size: 16px; /* 16px спира zoom-а в iOS */
     border: 1px solid #e3d6c8; border-radius: 12px; background: var(--white); color: var(--text);
   }
   .filters label { font-size: 13px; color: var(--muted); display: block; margin-bottom: 2px; }
   .result-count { color: var(--muted); font-size: 14px; margin: 6px 0 12px; }
-
-  /* ---------- Data error box ---------- */
-  .data-errors {
-    background: var(--error-bg); color: var(--error); border: 1px solid #f5c6c0;
-    border-radius: 12px; padding: 12px 14px; margin: 16px 0 0; font-size: 14px;
-  }
-  .data-errors ul { margin: 6px 0 0; padding-left: 18px; }
 
   /* ---------- Catalog ---------- */
   .catalog { display: grid; grid-template-columns: 1fr; gap: 18px; padding-bottom: 32px; }
@@ -103,20 +112,11 @@
   }
   .card.girl { border-top: 5px solid var(--pink); }
   .card.boy { border-top: 5px solid var(--blue); }
-  .card.invalid { border: 2px dashed var(--error); }
   .photo {
     position: relative; aspect-ratio: 3 / 4; background: var(--beige);
     border: 0; padding: 0; margin: 0; width: 100%; cursor: zoom-in; display: block; overflow: hidden;
   }
   .photo img { width: 100%; height: 100%; object-fit: cover; }
-  .photo .placeholder {
-    display: none; position: absolute; inset: 0; align-items: center; justify-content: center;
-    flex-direction: column; gap: 6px; color: var(--beige-dark); font-size: 15px; text-align: center; padding: 12px;
-    background: repeating-linear-gradient(45deg, var(--beige), var(--beige) 12px, #fbf6f0 12px, #fbf6f0 24px);
-  }
-  .photo .placeholder b { font-size: 40px; line-height: 1; }
-  .photo.img-missing img { display: none; }
-  .photo.img-missing .placeholder { display: flex; }
   .slot-badge {
     position: absolute; top: 6px; right: 6px; z-index: 2;
     background: rgba(255, 255, 255, 0.95); color: var(--text); font-weight: 800; font-size: 10px;
@@ -128,21 +128,15 @@
     display: flex; align-items: center; justify-content: center;
     color: var(--white); font-size: 28px; font-weight: 800; letter-spacing: 3px;
   }
-  .error-overlay {
-    position: absolute; inset: 0; z-index: 1; background: rgba(192, 57, 43, 0.70);
-    display: flex; align-items: center; justify-content: center; text-align: center;
-    color: var(--white); font-size: 20px; font-weight: 800; padding: 10px;
-  }
   .info { padding: 12px 14px 4px; }
   .info p { margin: 2px 0; font-size: 16px; }
   .info .price-line b { font-size: 19px; color: var(--pink-dark); }
   .card.boy .info .price-line b { color: var(--blue-dark); }
   .brand-line { color: var(--muted); font-size: 14px !important; }
-  .error-list { color: var(--error); font-size: 14px; margin: 6px 0 0; padding-left: 18px; }
 
   .order { padding: 8px 14px 14px; display: grid; gap: 8px; margin-top: auto; }
   .btn {
-    display: block; width: 100%; border: 0; border-radius: 12px; padding: 12px 10px;
+    display: block; width: 100%; min-height: 44px; border: 0; border-radius: 12px; padding: 12px 10px;
     font-size: 15px; font-weight: 700; cursor: pointer; text-align: center; color: var(--white);
   }
   .btn-viber { background: var(--viber); }
@@ -178,7 +172,7 @@
     font-size: 15px; max-width: calc(100% - 32px); text-align: center; transition: transform .25s ease;
   }
   .toast.show { transform: translateX(-50%) translateY(0); }
-  .toast.error { background: var(--error); }
+  .toast.error { background: #a8323e; }
   .manual-copy {
     position: fixed; inset: 0; z-index: 150; background: rgba(40,30,30,0.8); display: none;
     align-items: center; justify-content: center; padding: 16px;
@@ -190,7 +184,7 @@
   /* ---------- Footer ---------- */
   .site-footer { background: var(--beige); padding: 28px 0 18px; margin-top: 20px; font-size: 15px; }
   .footer-grid { display: grid; gap: 20px; }
-  .site-footer h3 { margin: 0 0 6px; font-size: 17px; color: var(--pink-dark); }
+  .site-footer h2 { margin: 0 0 6px; font-size: 17px; color: var(--pink-text); }
   .site-footer ol, .site-footer p { margin: 0; }
   .site-footer ol { padding-left: 20px; }
   .site-footer a { word-break: break-all; }
@@ -209,7 +203,14 @@
   .brand-text { font-weight: 800; font-size: 20px; letter-spacing: 1px; color: var(--text); }
   .brands-footer { text-align: center; border-top: 1px solid #eadccd; padding-top: 16px; }
 
-  noscript p { background: var(--error-bg); color: var(--error); padding: 12px; text-align: center; margin: 0; }
+  noscript p { background: var(--beige); color: var(--text); padding: 12px; text-align: center; margin: 0; }
+
+  /* ---------- Фокус (за клавиатура) ---------- */
+  a:focus-visible, button:focus-visible, select:focus-visible, input:focus-visible, textarea:focus-visible {
+    outline: 3px solid var(--blue-dark); outline-offset: 2px;
+  }
+  .photo:focus-visible { outline-offset: -4px; }
+  @media (prefers-reduced-motion: reduce) { .toast { transition: none; } }
 
   /* ---------- По-големи екрани ---------- */
   @media (min-width: 600px) {
@@ -242,7 +243,7 @@
       <a class="logo" href="#top">EMMA <span>kids</span></a>
       <p class="motto">Детски дрехи с любов</p>
     </div>
-    <a class="phone" href="tel:+359895768252">📞 +359 89 5768252</a>
+    <a class="phone" href="tel:+359895768252"><span aria-hidden="true">📞 </span>+359 89 5768252</a>
   </div>
 </header>
 
@@ -250,7 +251,7 @@
 
 <main id="top">
   <section class="banner">
-    <h1>Детски дрехи - качествени и на добри цени</h1>
+    <h1>Детски дрехи – качествени и на добри цени</h1>
     <p>Избери дреха, запомни номера и поръчай във Viber или Messenger.</p>
     <div class="brands brands-banner">
       <p class="brands-title">Предлагаме дрехи на марките</p>
@@ -259,8 +260,6 @@
   </section>
 
   <div class="container">
-    <div id="data-errors" class="data-errors" hidden></div>
-
     <section class="filters" aria-label="Филтри">
       <div class="gender-buttons" role="group" aria-label="Пол">
         <button type="button" data-gender="all" aria-pressed="true">Всички</button>
@@ -294,7 +293,7 @@
   <div class="container">
     <div class="footer-grid">
       <div>
-        <h3>Как да поръчам</h3>
+        <h2>Как да поръчам</h2>
         <ol>
           <li>Намери №</li>
           <li>Натисни Поръчай във Viber или Messenger</li>
@@ -302,15 +301,15 @@
         </ol>
       </div>
       <div>
-        <h3>Доставка</h3>
+        <h2>Доставка</h2>
         <p>С Еконт / Спиди, за сметка на купувача.</p>
       </div>
       <div>
-        <h3>Плащане</h3>
+        <h2>Плащане</h2>
         <p>Наложен платеж, в евро.</p>
       </div>
       <div>
-        <h3>Контакти</h3>
+        <h2>Контакти</h2>
         <p>Тел.: <a href="tel:+359895768252">+359 89 5768252</a></p>
       </div>
     </div>
@@ -322,7 +321,7 @@
   </div>
 </footer>
 
-<div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="Голям преглед">
+<div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="Голяма снимка">
   <div class="lightbox-box">
     <button type="button" class="lightbox-close" aria-label="Затвори">×</button>
     <div id="lightbox-content"></div>
@@ -333,7 +332,7 @@
   <div class="manual-copy-box">
     <p><b>Автоматичното копиране не сработи.</b> Задръж върху текста, избери „Копирай“ и го постави във Viber / Messenger.</p>
     <textarea id="manual-copy-text" readonly></textarea>
-    <button type="button" class="btn btn-copy" id="manual-copy-close">Затвори</button>
+    <button type="button" class="btn btn-copy" id="manual-copy-close" style="margin-top:10px">Затвори</button>
   </div>
 </div>
 
@@ -469,12 +468,11 @@ function validateAll(list) {
 // Връща { ok: true, text } или { ok: false, error }.
 function buildOrderMessage(id) {
   const matches = products.filter(function (p) { return p && p.id === id; });
-  if (matches.length === 0) return { ok: false, error: "Няма продукт № " + id + "." };
-  if (matches.length > 1) return { ok: false, error: "№ " + id + " е въведен повече от веднъж. Поръчката е спряна." };
+  // Грешни/непълни продукти изобщо не се показват, така че тук стигат само при промяна на данните.
+  const notAvailable = { ok: false, error: "Тази дреха вече не е налична." };
+  if (matches.length !== 1) return notAvailable;
   const p = matches[0];
-  const errors = validateProduct(p);
-  if (errors.length) return { ok: false, error: "№ " + id + " има грешни данни. Поръчката е спряна." };
-  if (p.status !== "налично") return { ok: false, error: "№ " + id + " е продаден." };
+  if (validateProduct(p).length || p.status !== "налично" || missingImages.has(p.id)) return notAvailable;
   const text =
     "Здравейте, искам да поръчам № " + p.id +
     ", цена " + formatPrice(p.price) +
@@ -531,6 +529,7 @@ function openManualCopy(text) {
   const box = document.getElementById("manual-copy");
   const ta = document.getElementById("manual-copy-text");
   ta.value = text;
+  manualCopyFocus = document.activeElement;
   box.classList.add("open");
   ta.focus();
   ta.select();
@@ -555,12 +554,14 @@ function openViber(text) {
   // Директно в приложението Viber, с готов текст (draft), където Viber го поддържа.
   window.location.href = VIBER_APP + "&draft=" + encodeURIComponent(text);
   // Ако след 2 сек. страницата още е видима, значи Viber не е инсталиран -> резервен линк.
+  function onHide() {
+    if (document.hidden) { clearTimeout(timer); document.removeEventListener("visibilitychange", onHide); }
+  }
   const timer = setTimeout(function () {
+    document.removeEventListener("visibilitychange", onHide);
     if (!document.hidden) window.location.href = VIBER_URL;
   }, 2000);
-  document.addEventListener("visibilitychange", function onHide() {
-    if (document.hidden) { clearTimeout(timer); document.removeEventListener("visibilitychange", onHide); }
-  });
+  document.addEventListener("visibilitychange", onHide);
 }
 
 function handleOrder(action, id) {
@@ -590,6 +591,7 @@ function handleOrder(action, id) {
 
 /* =====================================================================
    РЕНДИРАНЕ (само чрез textContent - без innerHTML с данни)
+   Тук идват само продукти с верни данни. Грешните изобщо не стигат дотук.
    ===================================================================== */
 function el(tag, className, text) {
   const e = document.createElement(tag);
@@ -602,45 +604,46 @@ function isValidId(p) {
   return p && typeof p.id === "number" && Number.isInteger(p.id) && p.id >= 1;
 }
 
-function buildPhoto(p, errors, clickable) {
+// Номера на дрехи, чиято снимка не се зарежда. Такава дреха се скрива (като непълен продукт).
+const missingImages = new Set();
+let rerenderQueued = false;
+function markImageMissing(id) {
+  if (missingImages.has(id)) return;
+  missingImages.add(id);
+  if (window.console) console.warn("EMMA kids: скрит продукт № " + id + ": снимката " + imagePath(id) + " липсва");
+  if (currentLightboxId === id) closeLightbox();
+  if (!rerenderQueued) {
+    rerenderQueued = true;
+    setTimeout(function () { rerenderQueued = false; render(); }, 0);
+  }
+}
+
+// priority: true за първите снимки в каталога (виждат се веднага, не ги отлагаме).
+function buildPhoto(p, clickable, priority) {
   const photo = el(clickable ? "button" : "div", "photo");
   if (clickable) {
     photo.type = "button";
-    photo.setAttribute("aria-label", "Голям преглед на № " + (isValidId(p) ? p.id : "?"));
+    photo.setAttribute("aria-label", "Голяма снимка на № " + p.id);
   }
-  const ph = el("div", "placeholder");
-  ph.appendChild(el("b", "", isValidId(p) ? "№ " + p.id : "?"));
-  ph.appendChild(el("span", "", isValidId(p) ? "Снимката " + imagePath(p.id) + " липсва" : "Няма снимка"));
-  photo.appendChild(ph);
+  const img = document.createElement("img");
+  img.loading = priority ? "eager" : "lazy";
+  if (priority) img.setAttribute("fetchpriority", "high");
+  img.decoding = "async";
+  img.alt = "Детска дреха № " + p.id + ", " + p.gender + ", " + p.age + (p.brand ? ", " + p.brand : "");
+  img.width = 900;
+  img.height = 1200;
+  // Слушателят е преди src, за да хване и грешка от кеша.
+  img.addEventListener("error", function () { markImageMissing(p.id); });
+  img.src = imagePath(p.id);
+  photo.appendChild(img);
 
-  if (isValidId(p)) {
-    const img = document.createElement("img");
-    img.loading = "lazy";
-    img.decoding = "async";
-    img.alt = "Детска дреха № " + p.id;
-    // Слушателят е преди src, за да хване и грешка от кеша.
-    img.addEventListener("error", function () { photo.classList.add("img-missing"); });
-    img.src = imagePath(p.id);
-    photo.appendChild(img);
-  } else {
-    photo.classList.add("img-missing");
-  }
-
-  photo.appendChild(el("span", "slot-badge", "№ " + (isValidId(p) ? p.id : "?")));
-  if (errors.length) photo.appendChild(el("div", "error-overlay", "ГРЕШНИ ДАННИ"));
-  else if (p.status === "продадено") photo.appendChild(el("div", "sold-overlay", "ПРОДАДЕНО"));
+  photo.appendChild(el("span", "slot-badge", "№ " + p.id));
+  if (p.status === "продадено") photo.appendChild(el("div", "sold-overlay", "ПРОДАДЕНО"));
   return photo;
 }
 
-function buildInfo(p, errors) {
+function buildInfo(p) {
   const info = el("div", "info");
-  if (errors.length) {
-    info.appendChild(el("p", "", "Този продукт не може да се поръча, защото данните му са грешни:"));
-    const ul = el("ul", "error-list");
-    errors.forEach(function (e) { ul.appendChild(el("li", "", e)); });
-    info.appendChild(ul);
-    return info;
-  }
   const price = el("p", "price-line", "Цена: ");
   price.appendChild(el("b", "", formatPrice(p.price)));
   info.appendChild(price);
@@ -650,9 +653,9 @@ function buildInfo(p, errors) {
   return info;
 }
 
-function buildOrderButtons(p, errors) {
+function buildOrderButtons(p) {
   const box = el("div", "order");
-  const canOrder = errors.length === 0 && p.status === "налично";
+  const canOrder = p.status === "налично";
   const defs = [
     ["viber", "btn btn-viber", "Поръчай във Viber"],
     ["messenger", "btn btn-messenger", "Поръчай в Messenger"],
@@ -662,7 +665,8 @@ function buildOrderButtons(p, errors) {
     const b = el("button", d[1], d[2]);
     b.type = "button";
     b.dataset.action = d[0];
-    if (isValidId(p)) b.dataset.id = String(p.id); // само номерът, никакви други данни
+    b.dataset.id = String(p.id); // само номерът, никакви други данни
+    b.setAttribute("aria-label", d[2] + " (№ " + p.id + ")");
     b.disabled = !canOrder;
     box.appendChild(b);
   });
@@ -673,16 +677,15 @@ function buildOrderButtons(p, errors) {
   return box;
 }
 
-function buildCard(entry) {
-  const p = entry.product, errors = entry.errors;
-  const card = el("article", "card");
-  if (errors.length) card.classList.add("invalid");
-  else card.classList.add(p.gender === "момиче" ? "girl" : "boy");
-  const photo = buildPhoto(p, errors, true);
-  photo.addEventListener("click", function () { openLightbox(entry); });
+function buildCard(entry, priority) {
+  const p = entry.product;
+  const card = el("article", "card " + (p.gender === "момиче" ? "girl" : "boy"));
+  card.setAttribute("aria-label", "Дреха № " + p.id);
+  const photo = buildPhoto(p, true, priority);
+  photo.addEventListener("click", function () { openLightbox(p.id); });
   card.appendChild(photo);
-  card.appendChild(buildInfo(p, errors));
-  card.appendChild(buildOrderButtons(p, errors));
+  card.appendChild(buildInfo(p));
+  card.appendChild(buildOrderButtons(p));
   return card;
 }
 
@@ -718,23 +721,18 @@ function parseSearch(value) {
 
 function applyFilters(entries) {
   const searchId = parseSearch(state.search);
-  const filtersActive = state.gender !== "all" || state.age !== "all";
   let list = entries.filter(function (entry) {
     const p = entry.product;
-    if (searchId !== null) return isValidId(p) && p.id === searchId;
-    if (entry.errors.length) return !filtersActive; // грешните не могат да се филтрират честно
+    if (searchId !== null) return p.id === searchId;
     if (state.gender !== "all" && p.gender !== state.gender) return false;
     if (state.age !== "all" && ageYears(p.age).indexOf(optionYear(state.age)) === -1) return false;
     return true;
   });
   list = list.slice().sort(function (a, b) {
-    // Грешните винаги най-отзад.
-    if (a.errors.length !== b.errors.length) return a.errors.length ? 1 : -1;
     const pa = a.product, pb = b.product;
-    const idA = isValidId(pa) ? pa.id : Infinity, idB = isValidId(pb) ? pb.id : Infinity;
-    if (!a.errors.length && state.sort === "price-asc" && pa.price !== pb.price) return pa.price - pb.price;
-    if (!a.errors.length && state.sort === "price-desc" && pa.price !== pb.price) return pb.price - pa.price;
-    return idA - idB;
+    if (state.sort === "price-asc" && pa.price !== pb.price) return pa.price - pb.price;
+    if (state.sort === "price-desc" && pa.price !== pb.price) return pb.price - pa.price;
+    return pa.id - pb.id;
   });
   return list;
 }
@@ -742,32 +740,35 @@ function applyFilters(entries) {
 /* =====================================================================
    ГЛАВНО РЕНДИРАНЕ
    ===================================================================== */
-function renderErrors(entries) {
-  const box = document.getElementById("data-errors");
-  const bad = entries.filter(function (e) { return e.errors.length; });
+function warnInvalid(entries) {
   // Нищо не се показва на посетителите - грешните продукти просто се пропускат.
-  box.textContent = "";
-  box.hidden = true;
-  if (bad.length && window.console) {
-    bad.forEach(function (e) {
-      const name = isValidId(e.product) ? "№ " + e.product.id : "Запис без валиден номер";
-      console.warn("EMMA kids: скрит продукт " + name + ": " + e.errors.join("; "));
-    });
-  }
+  if (!window.console) return;
+  entries.forEach(function (e) {
+    if (!e.errors.length) return;
+    const name = isValidId(e.product) ? "№ " + e.product.id : "Запис без валиден номер";
+    console.warn("EMMA kids: скрит продукт " + name + ": " + e.errors.join("; "));
+  });
 }
 
+// Само продуктите, които могат да се покажат: верни данни и налична снимка.
+function visibleEntries() {
+  return validateAll(products).filter(function (e) {
+    return !e.errors.length && !missingImages.has(e.product.id);
+  });
+}
+
+let warned = false;
 function render() {
-  const entries = validateAll(products);
-  renderErrors(entries);
-  const list = applyFilters(entries.filter(function (e) { return !e.errors.length; }));
+  if (!warned) { warnInvalid(validateAll(products)); warned = true; }
+  const list = applyFilters(visibleEntries());
   const catalog = document.getElementById("catalog");
   catalog.textContent = "";
   if (!list.length) {
     catalog.appendChild(el("p", "empty", "Няма намерени дрехи по тези критерии."));
   } else {
-    list.forEach(function (entry) { catalog.appendChild(buildCard(entry)); });
+    list.forEach(function (entry, i) { catalog.appendChild(buildCard(entry, i < 2)); });
   }
-  const available = list.filter(function (e) { return !e.errors.length && e.product.status === "налично"; }).length;
+  const available = list.filter(function (e) { return e.product.status === "налично"; }).length;
   document.getElementById("result-count").textContent =
     "Показани: " + list.length + " (налични: " + available + ")";
 }
@@ -824,32 +825,85 @@ function renderBrands() {
 }
 
 /* =====================================================================
-   LIGHTBOX
+   LIGHTBOX (голяма снимка). Бутонът "Назад" на телефона я затваря.
    ===================================================================== */
 let lastFocus = null;
-function openLightbox(entry) {
+let currentLightboxId = null;
+const BACKGROUND = ["header.site-header", "main", "footer.site-footer"];
+
+function setBackgroundInert(on) {
+  BACKGROUND.forEach(function (sel) {
+    const node = document.querySelector(sel);
+    if (!node) return;
+    if (on) { node.setAttribute("inert", ""); node.setAttribute("aria-hidden", "true"); }
+    else { node.removeAttribute("inert"); node.removeAttribute("aria-hidden"); }
+  });
+}
+
+function openLightbox(id) {
+  // Взимаме актуалните данни по номер.
+  const entry = visibleEntries().filter(function (e) { return e.product.id === id; })[0];
+  if (!entry) return;
   const content = document.getElementById("lightbox-content");
   content.textContent = "";
-  // Взимаме актуалните данни по номер, а не старото копие.
-  const fresh = validateAll(products).filter(function (e) {
-    return isValidId(e.product) && isValidId(entry.product) && e.product.id === entry.product.id;
-  })[0] || entry;
-  content.appendChild(buildPhoto(fresh.product, fresh.errors, false));
-  content.appendChild(buildInfo(fresh.product, fresh.errors));
-  content.appendChild(buildOrderButtons(fresh.product, fresh.errors));
-  lastFocus = document.activeElement;
+  content.appendChild(buildPhoto(entry.product, false, true));
+  content.appendChild(buildInfo(entry.product));
+  content.appendChild(buildOrderButtons(entry.product));
+  if (currentLightboxId === null) {
+    lastFocus = document.activeElement;
+    try { history.pushState({ emmaLightbox: id }, ""); } catch (e) {}
+  }
+  currentLightboxId = id;
   document.getElementById("lightbox").classList.add("open");
   document.body.classList.add("no-scroll");
+  setBackgroundInert(true);
   document.querySelector(".lightbox-close").focus();
 }
 
-function closeLightbox() {
+// Само затваря прозореца (без да пипа историята).
+function hideLightbox() {
   const lb = document.getElementById("lightbox");
   if (!lb.classList.contains("open")) return;
   lb.classList.remove("open");
+  currentLightboxId = null;
   document.body.classList.remove("no-scroll");
+  setBackgroundInert(false);
   document.getElementById("lightbox-content").textContent = "";
-  if (lastFocus && lastFocus.focus) lastFocus.focus();
+  if (lastFocus && lastFocus.focus && document.contains(lastFocus)) lastFocus.focus();
+}
+
+// Затваряне от ×, Esc или клик отвън: връщаме и историята една стъпка назад.
+function closeLightbox() {
+  if (currentLightboxId === null) return;
+  if (history.state && history.state.emmaLightbox) history.back(); // popstate ще извика hideLightbox
+  else hideLightbox();
+}
+
+/* =====================================================================
+   ПРОЗОРЕЦ ЗА РЪЧНО КОПИРАНЕ
+   ===================================================================== */
+let manualCopyFocus = null;
+function closeManualCopy() {
+  const box = document.getElementById("manual-copy");
+  if (!box.classList.contains("open")) return false;
+  box.classList.remove("open");
+  if (manualCopyFocus && manualCopyFocus.focus && document.contains(manualCopyFocus)) manualCopyFocus.focus();
+  return true;
+}
+
+// Държи фокуса с Tab вътре в отворен прозорец.
+function trapFocus(e) {
+  if (e.key !== "Tab") return;
+  const box = document.querySelector(".manual-copy.open") || document.querySelector(".lightbox.open");
+  if (!box) return;
+  const items = Array.prototype.filter.call(
+    box.querySelectorAll("button:not([disabled]), textarea, a[href]"),
+    function (n) { return n.offsetParent !== null; });
+  if (!items.length) return;
+  const first = items[0], last = items[items.length - 1];
+  if (!box.contains(document.activeElement)) { e.preventDefault(); first.focus(); }
+  else if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+  else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
 }
 
 /* =====================================================================
@@ -874,12 +928,12 @@ function init() {
   document.getElementById("sort-select").addEventListener("change", function (e) { state.sort = e.target.value; render(); });
   document.getElementById("search-input").addEventListener("input", function (e) { state.search = e.target.value; render(); });
 
-  // Един слушател за всички бутони за поръчка (в каталога и в lightbox-а).
+  // Един слушател за всички бутони за поръчка (в каталога и в голямата снимка).
   document.addEventListener("click", function (e) {
     const btn = e.target.closest("button[data-action]");
     if (!btn || btn.disabled) return;
     const id = Number(btn.dataset.id);
-    if (!Number.isInteger(id)) { showToast("Липсва номер на продукта.", true); return; }
+    if (!Number.isInteger(id)) return;
     handleOrder(btn.dataset.action, id);
   });
 
@@ -887,14 +941,18 @@ function init() {
   document.getElementById("lightbox").addEventListener("click", function (e) {
     if (e.target.id === "lightbox") closeLightbox();
   });
-  document.getElementById("manual-copy-close").addEventListener("click", function () {
-    document.getElementById("manual-copy").classList.remove("open");
+  window.addEventListener("popstate", function () { if (currentLightboxId !== null) hideLightbox(); });
+  document.getElementById("manual-copy-close").addEventListener("click", closeManualCopy);
+  document.getElementById("manual-copy").addEventListener("click", function (e) {
+    if (e.target.id === "manual-copy") closeManualCopy();
   });
   document.addEventListener("keydown", function (e) {
     if (e.key === "Escape") {
-      closeLightbox();
-      document.getElementById("manual-copy").classList.remove("open");
+      // Първо най-горният прозорец.
+      if (!closeManualCopy()) closeLightbox();
+      return;
     }
+    trapFocus(e);
   });
 
   render();
