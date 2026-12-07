@@ -251,7 +251,7 @@
     .brands-banner .brand { height: 40px; min-width: 100px; padding: 4px 12px; }
     .brands-banner .brand img { height: 24px; }
     .filters { grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 12px; padding: 10px; }
-    .filters .gender-buttons, .filters > div:last-child { grid-column: 1 / -1; }
+    .filters .gender-buttons { grid-column: 1 / -1; }
     .filters label { font-size: 12px; margin-bottom: 0; }
     .gender-buttons button { min-height: 42px; padding: 8px 4px; }
   }
@@ -268,7 +268,7 @@
     .header-inner { flex-direction: row; justify-content: space-between; text-align: left; }
     .header-brand { display: flex; align-items: baseline; gap: 14px; }
     .catalog { grid-template-columns: repeat(3, 1fr); }
-    .filters { grid-template-columns: 1.4fr 1fr 1fr 1fr; align-items: end; }
+    .filters { grid-template-columns: 1.4fr 1fr 1fr; align-items: end; }
     .gender-buttons { grid-column: auto; }
     .banner { padding: 64px 16px; }
     .banner h1 { font-size: 42px; }
@@ -322,10 +322,6 @@
           <option value="price-asc">Най-евтини първо</option>
           <option value="price-desc">Най-скъпи първо</option>
         </select>
-      </div>
-      <div>
-        <label for="search-input">Търсене</label>
-        <input id="search-input" type="search" inputmode="numeric" autocomplete="off" placeholder="Търси по №...">
       </div>
     </section>
 
@@ -815,7 +811,7 @@ function buildCard(entry, priority) {
 /* =====================================================================
    ФИЛТРИ
    ===================================================================== */
-const state = { gender: "all", age: "all", sort: "id", search: "" };
+const state = { gender: "all", age: "all", sort: "id" };
 
 // Кои години покрива възрастта:
 // "3-4 г." -> [3] (един детски размер), "8 г." -> [8], "10-16 г." -> [10..16] (няколко размера).
@@ -837,16 +833,9 @@ function optionYear(value) {
   return m ? Number(m[1]) : null;
 }
 
-function parseSearch(value) {
-  const digits = String(value).replace(/\D/g, "");
-  return digits === "" ? null : parseInt(digits, 10);
-}
-
 function applyFilters(entries) {
-  const searchId = parseSearch(state.search);
   let list = entries.filter(function (entry) {
     const p = entry.product;
-    if (searchId !== null) return p.id === searchId;
     if (state.gender !== "all" && p.gender !== state.gender) return false;
     if (state.age !== "all" && ageYears(p.age).indexOf(optionYear(state.age)) === -1) return false;
     return true;
@@ -1070,7 +1059,6 @@ function init() {
   });
   document.getElementById("age-filter").addEventListener("change", function (e) { state.age = e.target.value; render(); });
   document.getElementById("sort-select").addEventListener("change", function (e) { state.sort = e.target.value; render(); });
-  document.getElementById("search-input").addEventListener("input", function (e) { state.search = e.target.value; render(); });
 
   // Един слушател за всички бутони за поръчка (в каталога и в голямата снимка).
   document.addEventListener("click", function (e) {
