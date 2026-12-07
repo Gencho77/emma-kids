@@ -144,9 +144,15 @@
   .btn-copy { background: var(--beige); color: var(--text); border: 1px solid #e3d6c8; }
   .btn:disabled { background: #d9d6d3; color: #8a8583; cursor: not-allowed; border-color: transparent; }
   .order-note {
-    font-size: 14px; color: var(--muted); margin: 0 0 14px; text-align: center;
-    background: var(--beige); border-radius: 12px; padding: 10px 14px;
+    margin: 0 0 16px; padding: 14px 16px; background: #fff8e1; border: 3px solid var(--pink-dark);
+    border-radius: 16px; box-shadow: 0 4px 14px rgba(217,112,143,.25); color: var(--text);
   }
+  .order-note h2 { margin: 0 0 10px; font-size: 20px; text-align: center; color: var(--pink-text); }
+  .order-note ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+  .order-note li { display: flex; align-items: center; gap: 12px; font-size: 17px; line-height: 1.35; font-weight: 600; background: #fff; border-radius: 12px; padding: 10px 12px; }
+  .order-note li .n { flex: none; width: 34px; height: 34px; border-radius: 50%; background: var(--pink-dark); color: #fff; font-weight: 800; font-size: 19px; display: flex; align-items: center; justify-content: center; }
+  .order-note li .ic { flex: none; font-size: 26px; }
+  .order-note li small { display: block; font-weight: 500; font-size: 14px; color: var(--muted); }
   .btn-link {
     display: block; width: 100%; min-height: 44px; border: 0; background: none; cursor: pointer;
     color: var(--muted); font-size: 14px; text-decoration: underline; padding: 6px;
@@ -237,7 +243,8 @@
   .info .price-line { flex-basis: 100%; }
   .info .price-line b { font-size: 22px; }
   .btn-viber, .btn-messenger { min-height: 50px; font-size: 16px; }
-  .order-note { font-size: 13px; padding: 8px 12px; margin-bottom: 8px; }
+  .order-note li { font-size: 16px; padding: 8px 10px; gap: 10px; }
+  .order-note h2 { font-size: 18px; }
   @media (max-width: 599px) {
     .header-inner { flex-direction: row; justify-content: space-between; padding: 8px 14px; gap: 8px; text-align: left; }
     .motto { display: none; }
@@ -325,7 +332,14 @@
       </div>
     </section>
 
-    <p class="order-note">Натисни „Поръчай“ – отваря се чат със съобщението. Остава да натиснеш Изпрати. Ако текстът не се появи, постави го – вече е копиран.</p>
+    <section class="order-note" aria-label="Как да поръчаш">
+      <h2>🛒 Как да поръчаш – лесно е!</h2>
+      <ol>
+        <li><span class="n">1</span><span class="ic">👆</span><span>Натисни „Поръчай“ – отваря се чат със съобщението.</span></li>
+        <li><span class="n">2</span><span class="ic">📩</span><span>Натисни „Изпрати“.</span></li>
+        <li><span class="n">3</span><span class="ic">📋</span><span>Ако текстът не се появи – постави го.<small>Вече е копиран.</small></span></li>
+      </ol>
+    </section>
     <p id="result-count" class="result-count" aria-live="polite"></p>
     <section id="catalog" class="catalog" aria-label="Каталог"></section>
   </div>
