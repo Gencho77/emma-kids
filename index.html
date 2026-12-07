@@ -370,7 +370,8 @@ const products = [
 /* =====================================================================
    КОНСТАНТИ (не са данни за дрехи)
    ===================================================================== */
-const VIBER_URL = "https://viber.click/359895768252";
+const VIBER_URL = "https://viber.click/359895768252";        // резерва (компютър / без приложение)
+const VIBER_APP = "viber://chat?number=%2B359895768252";      // отваря директно приложението Viber
 const MESSENGER_BASE = "https://m.me/emilia.kostova.5?text=";
 // Марки. Логото е ЛОКАЛЕН файл. Ако файлът липсва, вместо него се показва името като текст.
 const BRANDS = [
@@ -539,10 +540,31 @@ function openManualCopy(text) {
   ta.select();
 }
 
+function isMobile() {
+  return /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent) ||
+    (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+}
+
 function openChat(url) {
-  // Отваря чата в нов прозорец; ако браузърът го блокира - в същия.
-  const w = window.open(url, "_blank", "noopener");
-  if (!w) window.location.href = url;
+  // На телефон: отваряме в същия прозорец - така телефонът пуска директно приложението.
+  if (isMobile()) { window.location.href = url; return; }
+  // На компютър: нов раздел (window.open с noopener винаги връща null, затова без него).
+  const w = window.open(url, "_blank");
+  if (w) { try { w.opener = null; } catch (e) {} }
+  else window.location.href = url;
+}
+
+function openViber(text) {
+  if (!isMobile()) { openChat(VIBER_URL); return; }
+  // Директно в приложението Viber, с готов текст (draft), където Viber го поддържа.
+  window.location.href = VIBER_APP + "&draft=" + encodeURIComponent(text);
+  // Ако след 2 сек. страницата още е видима, значи Viber не е инсталиран -> резервен линк.
+  const timer = setTimeout(function () {
+    if (!document.hidden) window.location.href = VIBER_URL;
+  }, 2000);
+  document.addEventListener("visibilitychange", function onHide() {
+    if (document.hidden) { clearTimeout(timer); document.removeEventListener("visibilitychange", onHide); }
+  });
 }
 
 function handleOrder(action, id) {
@@ -566,7 +588,7 @@ function handleOrder(action, id) {
   copyText(text).then(function (ok) {
     if (ok) showToast("Текстът е копиран. Ако не се появи в чата, постави го и натисни Изпрати.");
   });
-  if (action === "viber") openChat(VIBER_URL);
+  if (action === "viber") openViber(text);
   else if (action === "messenger") openChat(messengerUrl(text));
 }
 
