@@ -1,0 +1,890 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EMMA kids - Детски дрехи</title>
+<meta name="description" content="EMMA kids - качествени детски дрехи за момче и момиче. Поръчка лесно по номер във Viber и Messenger.">
+<meta name="theme-color" content="#fbe4ea">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23f6c9d6'/%3E%3Ctext x='32' y='42' font-size='28' text-anchor='middle' font-family='Arial' font-weight='bold' fill='%23ffffff'%3EE%3C/text%3E%3C/svg%3E">
+<style>
+  :root {
+    --pink: #f8d7e1;
+    --pink-dark: #d9708f;
+    --blue: #d6e9f8;
+    --blue-dark: #4f8fc0;
+    --beige: #f7efe6;
+    --beige-dark: #b89a7a;
+    --text: #3d3a3a;
+    --muted: #7a7272;
+    --white: #ffffff;
+    --error: #c0392b;
+    --error-bg: #fdecea;
+    --viber: #7360f2;
+    --messenger: #0a7cff;
+    --radius: 16px;
+    --shadow: 0 4px 18px rgba(120, 90, 80, 0.10);
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    font-family: "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    color: var(--text);
+    background: var(--white);
+    line-height: 1.5;
+  }
+  body.no-scroll { overflow: hidden; }
+  a { color: inherit; }
+  img { max-width: 100%; display: block; }
+  .container { width: 100%; max-width: 1180px; margin: 0 auto; padding: 0 16px; }
+
+  /* ---------- Header ---------- */
+  .site-header {
+    background: var(--white);
+    border-bottom: 1px solid #f1e6dc;
+    position: sticky; top: 0; z-index: 20;
+  }
+  .header-inner {
+    display: flex; flex-direction: column; align-items: center; gap: 2px;
+    padding: 12px 16px; text-align: center;
+  }
+  .logo {
+    font-size: 30px; font-weight: 800; letter-spacing: 1px; text-decoration: none;
+    color: var(--pink-dark); line-height: 1.1;
+  }
+  .logo span { color: var(--blue-dark); font-weight: 600; font-style: italic; }
+  .motto { margin: 0; color: var(--muted); font-size: 14px; }
+  .phone {
+    display: inline-block; margin-top: 4px; font-weight: 700; text-decoration: none;
+    color: var(--text); background: var(--beige); padding: 4px 14px; border-radius: 999px; font-size: 15px;
+  }
+
+  /* ---------- Banner ---------- */
+  .banner {
+    background: linear-gradient(135deg, var(--pink) 0%, var(--beige) 50%, var(--blue) 100%);
+    padding: 40px 16px; text-align: center;
+  }
+  .banner h1 { margin: 0 0 8px; font-size: 26px; line-height: 1.25; }
+  .banner p { margin: 0; color: var(--muted); font-size: 15px; }
+
+  /* ---------- Filters ---------- */
+  .filters {
+    display: grid; gap: 10px; margin: 20px 0 8px;
+    background: var(--beige); padding: 14px; border-radius: var(--radius);
+  }
+  .gender-buttons { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+  .gender-buttons button {
+    border: 2px solid transparent; background: var(--white); border-radius: 999px;
+    padding: 10px 6px; font-size: 15px; font-weight: 600; cursor: pointer; color: var(--text);
+  }
+  .gender-buttons button[aria-pressed="true"] { border-color: var(--beige-dark); }
+  .gender-buttons button[data-gender="момиче"][aria-pressed="true"] { background: var(--pink); border-color: var(--pink-dark); }
+  .gender-buttons button[data-gender="момче"][aria-pressed="true"] { background: var(--blue); border-color: var(--blue-dark); }
+  .filters select, .filters input {
+    width: 100%; padding: 11px 12px; font-size: 16px; /* 16px спира zoom-а в iOS */
+    border: 1px solid #e3d6c8; border-radius: 12px; background: var(--white); color: var(--text);
+  }
+  .filters label { font-size: 13px; color: var(--muted); display: block; margin-bottom: 2px; }
+  .result-count { color: var(--muted); font-size: 14px; margin: 6px 0 12px; }
+
+  /* ---------- Data error box ---------- */
+  .data-errors {
+    background: var(--error-bg); color: var(--error); border: 1px solid #f5c6c0;
+    border-radius: 12px; padding: 12px 14px; margin: 16px 0 0; font-size: 14px;
+  }
+  .data-errors ul { margin: 6px 0 0; padding-left: 18px; }
+
+  /* ---------- Catalog ---------- */
+  .catalog { display: grid; grid-template-columns: 1fr; gap: 18px; padding-bottom: 32px; }
+  .card {
+    background: var(--white); border-radius: var(--radius); box-shadow: var(--shadow);
+    overflow: hidden; display: flex; flex-direction: column; border: 1px solid #f3ebe3;
+  }
+  .card.girl { border-top: 5px solid var(--pink); }
+  .card.boy { border-top: 5px solid var(--blue); }
+  .card.invalid { border: 2px dashed var(--error); }
+  .photo {
+    position: relative; aspect-ratio: 3 / 4; background: var(--beige);
+    border: 0; padding: 0; margin: 0; width: 100%; cursor: zoom-in; display: block; overflow: hidden;
+  }
+  .photo img { width: 100%; height: 100%; object-fit: cover; }
+  .photo .placeholder {
+    display: none; position: absolute; inset: 0; align-items: center; justify-content: center;
+    flex-direction: column; gap: 6px; color: var(--beige-dark); font-size: 15px; text-align: center; padding: 12px;
+    background: repeating-linear-gradient(45deg, var(--beige), var(--beige) 12px, #fbf6f0 12px, #fbf6f0 24px);
+  }
+  .photo .placeholder b { font-size: 40px; line-height: 1; }
+  .photo.img-missing img { display: none; }
+  .photo.img-missing .placeholder { display: flex; }
+  .slot-badge {
+    position: absolute; top: 10px; left: 10px; z-index: 2;
+    background: rgba(255, 255, 255, 0.95); color: var(--text); font-weight: 800; font-size: 18px;
+    padding: 4px 12px; border-radius: 999px; box-shadow: 0 2px 6px rgba(0,0,0,0.12);
+  }
+  .sold-overlay {
+    position: absolute; inset: 0; z-index: 1; background: rgba(110, 110, 110, 0.55);
+    display: flex; align-items: center; justify-content: center;
+    color: var(--white); font-size: 28px; font-weight: 800; letter-spacing: 3px;
+  }
+  .error-overlay {
+    position: absolute; inset: 0; z-index: 1; background: rgba(192, 57, 43, 0.70);
+    display: flex; align-items: center; justify-content: center; text-align: center;
+    color: var(--white); font-size: 20px; font-weight: 800; padding: 10px;
+  }
+  .info { padding: 12px 14px 4px; }
+  .info p { margin: 2px 0; font-size: 16px; }
+  .info .price-line b { font-size: 19px; color: var(--pink-dark); }
+  .card.boy .info .price-line b { color: var(--blue-dark); }
+  .brand-line { color: var(--muted); font-size: 14px !important; }
+  .error-list { color: var(--error); font-size: 14px; margin: 6px 0 0; padding-left: 18px; }
+
+  .order { padding: 8px 14px 14px; display: grid; gap: 8px; margin-top: auto; }
+  .btn {
+    display: block; width: 100%; border: 0; border-radius: 12px; padding: 12px 10px;
+    font-size: 15px; font-weight: 700; cursor: pointer; text-align: center; color: var(--white);
+  }
+  .btn-viber { background: var(--viber); }
+  .btn-messenger { background: var(--messenger); }
+  .btn-copy { background: var(--beige); color: var(--text); border: 1px solid #e3d6c8; }
+  .btn:disabled { background: #d9d6d3; color: #8a8583; cursor: not-allowed; border-color: transparent; }
+  .order-note { font-size: 12px; color: var(--muted); margin: 0; text-align: center; }
+
+  .empty { text-align: center; color: var(--muted); padding: 30px 10px; grid-column: 1 / -1; }
+
+  /* ---------- Lightbox ---------- */
+  .lightbox {
+    position: fixed; inset: 0; z-index: 100; background: rgba(40, 30, 30, 0.80);
+    display: none; align-items: flex-start; justify-content: center; overflow-y: auto; padding: 12px;
+  }
+  .lightbox.open { display: flex; }
+  .lightbox-box {
+    background: var(--white); border-radius: var(--radius); width: 100%; max-width: 560px;
+    overflow: hidden; position: relative; margin: auto 0;
+  }
+  .lightbox-box .photo { cursor: default; aspect-ratio: auto; min-height: 280px; }
+  .lightbox-box .photo img { height: auto; max-height: 75vh; object-fit: contain; background: var(--beige); }
+  .lightbox-close {
+    position: absolute; top: 8px; right: 8px; z-index: 5; width: 44px; height: 44px; border-radius: 50%;
+    border: 0; background: rgba(255,255,255,0.95); font-size: 26px; line-height: 44px; cursor: pointer;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.2); color: var(--text);
+  }
+
+  /* ---------- Toast & copy fallback ---------- */
+  .toast {
+    position: fixed; left: 50%; bottom: 20px; transform: translateX(-50%) translateY(150%);
+    background: var(--text); color: var(--white); padding: 12px 18px; border-radius: 12px; z-index: 200;
+    font-size: 15px; max-width: calc(100% - 32px); text-align: center; transition: transform .25s ease;
+  }
+  .toast.show { transform: translateX(-50%) translateY(0); }
+  .toast.error { background: var(--error); }
+  .manual-copy {
+    position: fixed; inset: 0; z-index: 150; background: rgba(40,30,30,0.8); display: none;
+    align-items: center; justify-content: center; padding: 16px;
+  }
+  .manual-copy.open { display: flex; }
+  .manual-copy-box { background: var(--white); border-radius: var(--radius); padding: 16px; width: 100%; max-width: 480px; }
+  .manual-copy-box textarea { width: 100%; min-height: 110px; font-size: 16px; border-radius: 10px; border: 1px solid #e3d6c8; padding: 10px; }
+
+  /* ---------- Footer ---------- */
+  .site-footer { background: var(--beige); padding: 28px 0 18px; margin-top: 20px; font-size: 15px; }
+  .footer-grid { display: grid; gap: 20px; }
+  .site-footer h3 { margin: 0 0 6px; font-size: 17px; color: var(--pink-dark); }
+  .site-footer ol, .site-footer p { margin: 0; }
+  .site-footer ol { padding-left: 20px; }
+  .site-footer a { word-break: break-all; }
+  .copyright { text-align: center; color: var(--muted); font-size: 13px; margin-top: 20px; }
+
+  /* ---------- Марки ---------- */
+  .brands { margin-top: 18px; }
+  .brands-title { margin: 0 0 8px; font-size: 13px; color: var(--muted); text-transform: uppercase; letter-spacing: 1px; }
+  .brand-list { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+  .brand {
+    display: inline-flex; align-items: center; justify-content: center; min-width: 120px; height: 52px;
+    padding: 6px 16px; background: var(--white); border-radius: 12px; box-shadow: 0 2px 8px rgba(120,90,80,0.10);
+  }
+  .brand img { display: none; max-height: 38px; max-width: 140px; width: auto; object-fit: contain; }
+  .brand.has-logo img { display: block; }
+  .brand.has-logo .brand-text { display: none; }
+  .brand-text { font-weight: 800; font-size: 20px; letter-spacing: 1px; color: var(--text); }
+  .brands-footer { text-align: center; border-top: 1px solid #eadccd; padding-top: 16px; }
+
+  noscript p { background: var(--error-bg); color: var(--error); padding: 12px; text-align: center; margin: 0; }
+
+  /* ---------- По-големи екрани ---------- */
+  @media (min-width: 600px) {
+    .catalog { grid-template-columns: repeat(2, 1fr); }
+    .filters { grid-template-columns: 1fr 1fr; }
+    .gender-buttons { grid-column: 1 / -1; }
+    .banner h1 { font-size: 34px; }
+  }
+  @media (min-width: 900px) {
+    .header-inner { flex-direction: row; justify-content: space-between; text-align: left; }
+    .header-brand { display: flex; align-items: baseline; gap: 14px; }
+    .catalog { grid-template-columns: repeat(3, 1fr); }
+    .filters { grid-template-columns: 1.4fr 1fr 1fr 1fr; align-items: end; }
+    .gender-buttons { grid-column: auto; }
+    .banner { padding: 64px 16px; }
+    .banner h1 { font-size: 42px; }
+    .footer-grid { grid-template-columns: repeat(4, 1fr); }
+    .lightbox { align-items: center; }
+  }
+  @media (min-width: 1150px) {
+    .catalog { grid-template-columns: repeat(4, 1fr); }
+  }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-inner container">
+    <div class="header-brand">
+      <a class="logo" href="#top">EMMA <span>kids</span></a>
+      <p class="motto">Детски дрехи с любов</p>
+    </div>
+    <a class="phone" href="tel:+359895768252">📞 +359 89 5768252</a>
+  </div>
+</header>
+
+<noscript><p>За да видите каталога и да поръчате, моля включете JavaScript в браузъра.</p></noscript>
+
+<main id="top">
+  <section class="banner">
+    <h1>Детски дрехи - качествени и на добри цени</h1>
+    <p>Избери дреха, запомни номера и поръчай във Viber или Messenger.</p>
+    <div class="brands brands-banner">
+      <p class="brands-title">Предлагаме дрехи на марките</p>
+      <div class="brand-list" data-brands></div>
+    </div>
+  </section>
+
+  <div class="container">
+    <div id="data-errors" class="data-errors" hidden></div>
+
+    <section class="filters" aria-label="Филтри">
+      <div class="gender-buttons" role="group" aria-label="Пол">
+        <button type="button" data-gender="all" aria-pressed="true">Всички</button>
+        <button type="button" data-gender="момиче" aria-pressed="false">Момиче</button>
+        <button type="button" data-gender="момче" aria-pressed="false">Момче</button>
+      </div>
+      <div>
+        <label for="age-filter">Възраст</label>
+        <select id="age-filter"></select>
+      </div>
+      <div>
+        <label for="sort-select">Сортиране</label>
+        <select id="sort-select">
+          <option value="id">По номер</option>
+          <option value="price-asc">Най-евтини първо</option>
+          <option value="price-desc">Най-скъпи първо</option>
+        </select>
+      </div>
+      <div>
+        <label for="search-input">Търсене</label>
+        <input id="search-input" type="search" inputmode="numeric" autocomplete="off" placeholder="Търси по №...">
+      </div>
+    </section>
+
+    <p id="result-count" class="result-count" aria-live="polite"></p>
+    <section id="catalog" class="catalog" aria-label="Каталог"></section>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <h3>Как да поръчам</h3>
+        <ol>
+          <li>Намери №</li>
+          <li>Натисни Поръчай във Viber или Messenger</li>
+          <li>Натисни Изпрати</li>
+        </ol>
+      </div>
+      <div>
+        <h3>Доставка</h3>
+        <p>С Еконт / Спиди, за сметка на купувача.</p>
+      </div>
+      <div>
+        <h3>Плащане</h3>
+        <p>Наложен платеж, в евро.</p>
+      </div>
+      <div>
+        <h3>Контакти</h3>
+        <p>Тел.: <a href="tel:+359895768252">+359 89 5768252</a></p>
+      </div>
+    </div>
+    <div class="brands brands-footer">
+      <p class="brands-title">Марки в магазина</p>
+      <div class="brand-list" data-brands></div>
+    </div>
+    <p class="copyright">© <span id="year"></span> EMMA kids</p>
+  </div>
+</footer>
+
+<div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="Голям преглед">
+  <div class="lightbox-box">
+    <button type="button" class="lightbox-close" aria-label="Затвори">×</button>
+    <div id="lightbox-content"></div>
+  </div>
+</div>
+
+<div id="manual-copy" class="manual-copy" role="dialog" aria-modal="true" aria-label="Копирай ръчно">
+  <div class="manual-copy-box">
+    <p><b>Автоматичното копиране не сработи.</b> Задръж върху текста, избери „Копирай“ и го постави във Viber / Messenger.</p>
+    <textarea id="manual-copy-text" readonly></textarea>
+    <button type="button" class="btn btn-copy" id="manual-copy-close">Затвори</button>
+  </div>
+</div>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<script>
+"use strict";
+
+/* =====================================================================
+   НАСТРОЙКИ - сменят се САМО ТУК
+   ===================================================================== */
+
+// Домейнът на сайта. Сменя се САМО на този ред след деплой (без "/" накрая).
+const SITE_URL = "https://emma-kids.pages.dev";
+
+// ЕДИНСТВЕН ИЗТОЧНИК НА ИСТИНА за дрехите.
+// id = номер на слота = номер на снимката (id: 5 -> images/05.jpg).
+// Продадена дреха: status "продадено". Нова дреха на мястото й: същото id, същия файл, нови данни.
+// age: "3-4 г." (диапазон), "8 г." (един размер) или "10-16 г." (няколко размера).
+// brand: "Mayoral", "GUESS" или "" (ако марката не е ясна). Не е част от съобщението.
+const products = [
+  { id: 1, img: "images/01.jpg", price: 15.00, age: "8 г.", gender: "момче", status: "налично", brand: "GUESS" },
+  { id: 2, img: "images/02.jpg", price: 15.00, age: "8 г.", gender: "момче", status: "налично", brand: "GUESS" },
+  { id: 3, img: "images/03.jpg", price: 15.00, age: "8 г.", gender: "момче", status: "налично", brand: "GUESS" },
+  { id: 4, img: "images/04.jpg", price: 10.00, age: "10-16 г.", gender: "момиче", status: "налично", brand: "Mayoral" },
+  { id: 5, img: "images/05.jpg", price: 20.00, age: "18 г.", gender: "момче", status: "налично", brand: "" },
+  { id: 6, img: "images/06.jpg", price: 18.00, age: "10 г.", gender: "момиче", status: "налично", brand: "Mayoral" },
+  // № 7 и № 8: ЛИПСВАТ цена и възраст - показват се като грешни, докато не ги попълниш.
+  { id: 7, img: "images/07.jpg", price: null, age: "", gender: "момиче", status: "налично", brand: "Mayoral" },
+  { id: 8, img: "images/08.jpg", price: null, age: "", gender: "момиче", status: "налично", brand: "Mayoral" }
+];
+
+/* =====================================================================
+   КОНСТАНТИ (не са данни за дрехи)
+   ===================================================================== */
+const VIBER_URL = "https://viber.click/359895768252";
+const MESSENGER_BASE = "https://m.me/emilia.kostova.5?text=";
+// Марки. Логото е ЛОКАЛЕН файл. Ако файлът липсва, вместо него се показва името като текст.
+const BRANDS = [
+  { name: "Mayoral", logo: "images/logo-mayoral.png" },
+  { name: "GUESS", logo: "images/logo-guess.png" }
+];
+const AGE_OPTIONS = ["0-1 г.", "1-2 г.", "2-3 г.", "3-4 г.", "4-5 г.", "5-6 г.", "6-7 г.", "7-8 г."];
+const GENDERS = ["момче", "момиче"];
+const STATUSES = ["налично", "продадено"];
+const AGE_RE = /^(\d{1,2})(?:-(\d{1,2}))? г\.$/;
+const MAX_AGE = 18;
+
+/* =====================================================================
+   ПОМОЩНИ ФУНКЦИИ
+   ===================================================================== */
+function slotNumber(id) {
+  return String(id).padStart(2, "0");
+}
+
+function imagePath(id) {
+  return "images/" + slotNumber(id) + ".jpg";
+}
+
+function siteBase() {
+  // Маха "/" накрая, ако по погрешка е сложена, за да няма "//images".
+  return String(SITE_URL).replace(/\/+$/, "");
+}
+
+function imageUrl(id) {
+  return siteBase() + "/images/" + String(id).padStart(2, "0") + ".jpg";
+}
+
+// 14.5 -> "14,50 €". Работи с цели центове, за да няма грешки от плаваща запетая.
+function formatPrice(price) {
+  const cents = Math.round(price * 100);
+  const euros = Math.floor(cents / 100);
+  const rest = String(cents % 100).padStart(2, "0");
+  return euros + "," + rest + " €";
+}
+
+/* =====================================================================
+   ВАЛИДАЦИЯ - нищо не се гадае. Грешен продукт = показва се като грешен.
+   ===================================================================== */
+function validateProduct(p) {
+  const errors = [];
+  if (p === null || typeof p !== "object" || Array.isArray(p)) {
+    return ["записът не е обект"];
+  }
+  if (typeof p.id !== "number" || !Number.isInteger(p.id) || p.id < 1) {
+    errors.push("id трябва да е цяло число от 1 нагоре");
+  } else if (p.img !== imagePath(p.id)) {
+    errors.push('img трябва да е точно "' + imagePath(p.id) + '"');
+  }
+  if (typeof p.price !== "number" || !Number.isFinite(p.price) || p.price <= 0) {
+    errors.push("price липсва или не е число по-голямо от 0 (пиши го с точка и без кавички)");
+  } else if (Math.abs(p.price * 100 - Math.round(p.price * 100)) > 1e-6) {
+    errors.push("price трябва да е с най-много 2 знака след точката");
+  }
+  if (typeof p.age !== "string" || !AGE_RE.test(p.age)) {
+    errors.push('age трябва да е във формат "3-4 г." или "8 г."');
+  } else {
+    const m = AGE_RE.exec(p.age);
+    const from = Number(m[1]), to = m[2] === undefined ? from : Number(m[2]);
+    if (m[2] !== undefined && to <= from) errors.push("age: втората възраст трябва да е по-голяма от първата");
+    if (to > MAX_AGE) errors.push("age: възрастта е над " + MAX_AGE + " г.");
+  }
+  if (p.brand !== undefined && p.brand !== "" && !BRANDS.some(function (b) { return b.name === p.brand; })) {
+    errors.push('brand трябва да е ' + BRANDS.map(function (b) { return '"' + b.name + '"'; }).join(", ") + ' или ""');
+  }
+  if (!GENDERS.includes(p.gender)) {
+    errors.push('gender трябва да е "момче" или "момиче"');
+  }
+  if (!STATUSES.includes(p.status)) {
+    errors.push('status трябва да е "налично" или "продадено"');
+  }
+  return errors;
+}
+
+// Връща списък { product, errors } за всеки запис, вкл. проверка за дублиран номер.
+function validateAll(list) {
+  const counts = new Map();
+  list.forEach(function (p) {
+    if (p && typeof p === "object" && Number.isInteger(p.id)) {
+      counts.set(p.id, (counts.get(p.id) || 0) + 1);
+    }
+  });
+  return list.map(function (p) {
+    const errors = validateProduct(p);
+    if (p && Number.isInteger(p.id) && counts.get(p.id) > 1) {
+      errors.push("№ " + p.id + " е използван " + counts.get(p.id) + " пъти - номерът трябва да е уникален");
+    }
+    return { product: p, errors: errors };
+  });
+}
+
+/* =====================================================================
+   СЪОБЩЕНИЕ ЗА ПОРЪЧКА - генерира се в момента на клика от масива products
+   ===================================================================== */
+// Връща { ok: true, text } или { ok: false, error }.
+function buildOrderMessage(id) {
+  const matches = products.filter(function (p) { return p && p.id === id; });
+  if (matches.length === 0) return { ok: false, error: "Няма продукт № " + id + "." };
+  if (matches.length > 1) return { ok: false, error: "№ " + id + " е въведен повече от веднъж. Поръчката е спряна." };
+  const p = matches[0];
+  const errors = validateProduct(p);
+  if (errors.length) return { ok: false, error: "№ " + id + " има грешни данни. Поръчката е спряна." };
+  if (p.status !== "налично") return { ok: false, error: "№ " + id + " е продаден." };
+  const text =
+    "Здравейте, искам да поръчам № " + p.id +
+    ", цена " + formatPrice(p.price) +
+    ", възраст " + p.age +
+    ", " + p.gender +
+    "\nСнимка: " + imageUrl(p.id);
+  return { ok: true, text: text };
+}
+
+function messengerUrl(text) {
+  return MESSENGER_BASE + encodeURIComponent(text);
+}
+
+/* =====================================================================
+   КОПИРАНЕ И ОТВАРЯНЕ НА ЧАТ
+   ===================================================================== */
+let toastTimer = null;
+function showToast(message, isError) {
+  const t = document.getElementById("toast");
+  t.textContent = message;
+  t.classList.toggle("error", !!isError);
+  t.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(function () { t.classList.remove("show"); }, 3500);
+}
+
+function legacyCopy(text) {
+  const ta = document.createElement("textarea");
+  ta.value = text;
+  ta.setAttribute("readonly", "");
+  ta.style.position = "fixed";
+  ta.style.top = "-1000px";
+  document.body.appendChild(ta);
+  ta.select();
+  ta.setSelectionRange(0, text.length);
+  let ok = false;
+  try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+  document.body.removeChild(ta);
+  return ok;
+}
+
+// Връща Promise<boolean>. Никога не хвърля грешка.
+function copyText(text) {
+  if (navigator.clipboard && window.isSecureContext) {
+    return navigator.clipboard.writeText(text).then(
+      function () { return true; },
+      function () { return legacyCopy(text); }
+    );
+  }
+  return Promise.resolve(legacyCopy(text));
+}
+
+function openManualCopy(text) {
+  const box = document.getElementById("manual-copy");
+  const ta = document.getElementById("manual-copy-text");
+  ta.value = text;
+  box.classList.add("open");
+  ta.focus();
+  ta.select();
+}
+
+function openChat(url) {
+  // Отваря чата в нов прозорец; ако браузърът го блокира - в същия.
+  const w = window.open(url, "_blank", "noopener");
+  if (!w) window.location.href = url;
+}
+
+function handleOrder(action, id) {
+  const result = buildOrderMessage(id);
+  if (!result.ok) {
+    showToast(result.error, true);
+    return;
+  }
+  const text = result.text;
+
+  if (action === "copy") {
+    copyText(text).then(function (ok) {
+      if (ok) showToast("Копирано, постави го във Viber / Messenger");
+      else openManualCopy(text);
+    });
+    return;
+  }
+
+  // Viber и Messenger: първо копираме същия текст като резерва, после отваряме чата.
+  // window.open се вика синхронно в клика, за да не го блокира браузърът.
+  copyText(text).then(function (ok) {
+    if (ok) showToast("Текстът е копиран. Ако не се появи в чата, постави го и натисни Изпрати.");
+  });
+  if (action === "viber") openChat(VIBER_URL);
+  else if (action === "messenger") openChat(messengerUrl(text));
+}
+
+/* =====================================================================
+   РЕНДИРАНЕ (само чрез textContent - без innerHTML с данни)
+   ===================================================================== */
+function el(tag, className, text) {
+  const e = document.createElement(tag);
+  if (className) e.className = className;
+  if (text !== undefined) e.textContent = text;
+  return e;
+}
+
+function isValidId(p) {
+  return p && typeof p.id === "number" && Number.isInteger(p.id) && p.id >= 1;
+}
+
+function buildPhoto(p, errors, clickable) {
+  const photo = el(clickable ? "button" : "div", "photo");
+  if (clickable) {
+    photo.type = "button";
+    photo.setAttribute("aria-label", "Голям преглед на № " + (isValidId(p) ? p.id : "?"));
+  }
+  const ph = el("div", "placeholder");
+  ph.appendChild(el("b", "", isValidId(p) ? "№ " + p.id : "?"));
+  ph.appendChild(el("span", "", isValidId(p) ? "Снимката " + imagePath(p.id) + " липсва" : "Няма снимка"));
+  photo.appendChild(ph);
+
+  if (isValidId(p)) {
+    const img = document.createElement("img");
+    img.loading = "lazy";
+    img.decoding = "async";
+    img.alt = "Детска дреха № " + p.id;
+    // Слушателят е преди src, за да хване и грешка от кеша.
+    img.addEventListener("error", function () { photo.classList.add("img-missing"); });
+    img.src = imagePath(p.id);
+    photo.appendChild(img);
+  } else {
+    photo.classList.add("img-missing");
+  }
+
+  photo.appendChild(el("span", "slot-badge", "№ " + (isValidId(p) ? p.id : "?")));
+  if (errors.length) photo.appendChild(el("div", "error-overlay", "ГРЕШНИ ДАННИ"));
+  else if (p.status === "продадено") photo.appendChild(el("div", "sold-overlay", "ПРОДАДЕНО"));
+  return photo;
+}
+
+function buildInfo(p, errors) {
+  const info = el("div", "info");
+  if (errors.length) {
+    info.appendChild(el("p", "", "Този продукт не може да се поръча, защото данните му са грешни:"));
+    const ul = el("ul", "error-list");
+    errors.forEach(function (e) { ul.appendChild(el("li", "", e)); });
+    info.appendChild(ul);
+    return info;
+  }
+  const price = el("p", "price-line", "Цена: ");
+  price.appendChild(el("b", "", formatPrice(p.price)));
+  info.appendChild(price);
+  info.appendChild(el("p", "", "Възраст: " + p.age));
+  info.appendChild(el("p", "", "Пол: " + p.gender));
+  if (p.brand) info.appendChild(el("p", "brand-line", "Марка: " + p.brand));
+  return info;
+}
+
+function buildOrderButtons(p, errors) {
+  const box = el("div", "order");
+  const canOrder = errors.length === 0 && p.status === "налично";
+  const defs = [
+    ["viber", "btn btn-viber", "Поръчай във Viber"],
+    ["messenger", "btn btn-messenger", "Поръчай в Messenger"],
+    ["copy", "btn btn-copy", "Копирай съобщението"]
+  ];
+  defs.forEach(function (d) {
+    const b = el("button", d[1], d[2]);
+    b.type = "button";
+    b.dataset.action = d[0];
+    if (isValidId(p)) b.dataset.id = String(p.id); // само номерът, никакви други данни
+    b.disabled = !canOrder;
+    box.appendChild(b);
+  });
+  if (canOrder) {
+    box.appendChild(el("p", "order-note",
+      "Сайтът само отваря чата. Провери текста и натисни Изпрати. На някои устройства текстът може да не се попълни автоматично - тогава го постави (вече е копиран)."));
+  }
+  return box;
+}
+
+function buildCard(entry) {
+  const p = entry.product, errors = entry.errors;
+  const card = el("article", "card");
+  if (errors.length) card.classList.add("invalid");
+  else card.classList.add(p.gender === "момиче" ? "girl" : "boy");
+  const photo = buildPhoto(p, errors, true);
+  photo.addEventListener("click", function () { openLightbox(entry); });
+  card.appendChild(photo);
+  card.appendChild(buildInfo(p, errors));
+  card.appendChild(buildOrderButtons(p, errors));
+  return card;
+}
+
+/* =====================================================================
+   ФИЛТРИ
+   ===================================================================== */
+const state = { gender: "all", age: "all", sort: "id", search: "" };
+
+// Кои години покрива възрастта:
+// "3-4 г." -> [3] (един детски размер), "8 г." -> [8], "10-16 г." -> [10..16] (няколко размера).
+function ageYears(age) {
+  const m = AGE_RE.exec(age);
+  if (!m) return [];
+  const from = Number(m[1]);
+  if (m[2] === undefined) return [from];
+  const to = Number(m[2]);
+  if (to === from + 1) return [from];
+  const years = [];
+  for (let y = from; y <= to; y++) years.push(y);
+  return years;
+}
+
+// Стойност от падащото меню -> година. "3-4 г." -> 3, "10 г." -> 10.
+function optionYear(value) {
+  const m = AGE_RE.exec(value);
+  return m ? Number(m[1]) : null;
+}
+
+function parseSearch(value) {
+  const digits = String(value).replace(/\D/g, "");
+  return digits === "" ? null : parseInt(digits, 10);
+}
+
+function applyFilters(entries) {
+  const searchId = parseSearch(state.search);
+  const filtersActive = state.gender !== "all" || state.age !== "all";
+  let list = entries.filter(function (entry) {
+    const p = entry.product;
+    if (searchId !== null) return isValidId(p) && p.id === searchId;
+    if (entry.errors.length) return !filtersActive; // грешните не могат да се филтрират честно
+    if (state.gender !== "all" && p.gender !== state.gender) return false;
+    if (state.age !== "all" && ageYears(p.age).indexOf(optionYear(state.age)) === -1) return false;
+    return true;
+  });
+  list = list.slice().sort(function (a, b) {
+    // Грешните винаги най-отзад.
+    if (a.errors.length !== b.errors.length) return a.errors.length ? 1 : -1;
+    const pa = a.product, pb = b.product;
+    const idA = isValidId(pa) ? pa.id : Infinity, idB = isValidId(pb) ? pb.id : Infinity;
+    if (!a.errors.length && state.sort === "price-asc" && pa.price !== pb.price) return pa.price - pb.price;
+    if (!a.errors.length && state.sort === "price-desc" && pa.price !== pb.price) return pb.price - pa.price;
+    return idA - idB;
+  });
+  return list;
+}
+
+/* =====================================================================
+   ГЛАВНО РЕНДИРАНЕ
+   ===================================================================== */
+function renderErrors(entries) {
+  const box = document.getElementById("data-errors");
+  const bad = entries.filter(function (e) { return e.errors.length; });
+  box.textContent = "";
+  if (!bad.length) { box.hidden = true; return; }
+  box.hidden = false;
+  box.appendChild(el("b", "", "Внимание: " + bad.length + " продукт(а) с грешни данни в масива products. Те не могат да се поръчат."));
+  const ul = el("ul");
+  bad.forEach(function (e) {
+    const name = isValidId(e.product) ? "№ " + e.product.id : "Запис без валиден номер";
+    ul.appendChild(el("li", "", name + ": " + e.errors.join("; ")));
+  });
+  box.appendChild(ul);
+  if (window.console) console.warn("EMMA kids: грешни продукти", bad);
+}
+
+function render() {
+  const entries = validateAll(products);
+  renderErrors(entries);
+  const list = applyFilters(entries);
+  const catalog = document.getElementById("catalog");
+  catalog.textContent = "";
+  if (!list.length) {
+    catalog.appendChild(el("p", "empty", "Няма намерени дрехи по тези критерии."));
+  } else {
+    list.forEach(function (entry) { catalog.appendChild(buildCard(entry)); });
+  }
+  const available = list.filter(function (e) { return !e.errors.length && e.product.status === "налично"; }).length;
+  document.getElementById("result-count").textContent =
+    "Показани: " + list.length + " (налични: " + available + ")";
+}
+
+function buildAgeOptions() {
+  const select = document.getElementById("age-filter");
+  select.textContent = "";
+  const all = el("option", "", "Всички възрасти");
+  all.value = "all";
+  select.appendChild(all);
+  // Стандартните възрасти 0-1 ... 7-8 г. + всяка година от 8 нагоре, която има поне една дреха,
+  // за да не остане дреха, която не може да се намери с филтъра.
+  const ages = AGE_OPTIONS.slice();
+  const covered = AGE_OPTIONS.map(optionYear);
+  const extra = [];
+  validateAll(products).forEach(function (e) {
+    if (e.errors.length) return;
+    ageYears(e.product.age).forEach(function (y) {
+      if (covered.indexOf(y) === -1 && extra.indexOf(y) === -1) extra.push(y);
+    });
+  });
+  extra.sort(function (a, b) { return a - b; }).forEach(function (y) { ages.push(y + " г."); });
+  ages.forEach(function (a) {
+    const o = el("option", "", a);
+    o.value = a;
+    select.appendChild(o);
+  });
+}
+
+/* =====================================================================
+   МАРКИ - лого от локален файл, иначе текст
+   ===================================================================== */
+function buildBrand(brand) {
+  const box = el("span", "brand");
+  const text = el("span", "brand-text", brand.name);
+  box.appendChild(text);
+  const img = document.createElement("img");
+  img.alt = brand.name;
+  img.decoding = "async";
+  img.addEventListener("load", function () {
+    if (img.naturalWidth > 0) box.classList.add("has-logo");
+  });
+  img.addEventListener("error", function () { box.classList.remove("has-logo"); img.remove(); });
+  img.src = brand.logo;
+  box.appendChild(img);
+  return box;
+}
+
+function renderBrands() {
+  document.querySelectorAll("[data-brands]").forEach(function (list) {
+    list.textContent = "";
+    BRANDS.forEach(function (b) { list.appendChild(buildBrand(b)); });
+  });
+}
+
+/* =====================================================================
+   LIGHTBOX
+   ===================================================================== */
+let lastFocus = null;
+function openLightbox(entry) {
+  const content = document.getElementById("lightbox-content");
+  content.textContent = "";
+  // Взимаме актуалните данни по номер, а не старото копие.
+  const fresh = validateAll(products).filter(function (e) {
+    return isValidId(e.product) && isValidId(entry.product) && e.product.id === entry.product.id;
+  })[0] || entry;
+  content.appendChild(buildPhoto(fresh.product, fresh.errors, false));
+  content.appendChild(buildInfo(fresh.product, fresh.errors));
+  content.appendChild(buildOrderButtons(fresh.product, fresh.errors));
+  lastFocus = document.activeElement;
+  document.getElementById("lightbox").classList.add("open");
+  document.body.classList.add("no-scroll");
+  document.querySelector(".lightbox-close").focus();
+}
+
+function closeLightbox() {
+  const lb = document.getElementById("lightbox");
+  if (!lb.classList.contains("open")) return;
+  lb.classList.remove("open");
+  document.body.classList.remove("no-scroll");
+  document.getElementById("lightbox-content").textContent = "";
+  if (lastFocus && lastFocus.focus) lastFocus.focus();
+}
+
+/* =====================================================================
+   СЪБИТИЯ
+   ===================================================================== */
+function init() {
+  renderBrands();
+  document.getElementById("year").textContent = String(new Date().getFullYear());
+
+  buildAgeOptions();
+
+  document.querySelectorAll(".gender-buttons button").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      state.gender = btn.dataset.gender;
+      document.querySelectorAll(".gender-buttons button").forEach(function (b) {
+        b.setAttribute("aria-pressed", String(b === btn));
+      });
+      render();
+    });
+  });
+  document.getElementById("age-filter").addEventListener("change", function (e) { state.age = e.target.value; render(); });
+  document.getElementById("sort-select").addEventListener("change", function (e) { state.sort = e.target.value; render(); });
+  document.getElementById("search-input").addEventListener("input", function (e) { state.search = e.target.value; render(); });
+
+  // Един слушател за всички бутони за поръчка (в каталога и в lightbox-а).
+  document.addEventListener("click", function (e) {
+    const btn = e.target.closest("button[data-action]");
+    if (!btn || btn.disabled) return;
+    const id = Number(btn.dataset.id);
+    if (!Number.isInteger(id)) { showToast("Липсва номер на продукта.", true); return; }
+    handleOrder(btn.dataset.action, id);
+  });
+
+  document.querySelector(".lightbox-close").addEventListener("click", closeLightbox);
+  document.getElementById("lightbox").addEventListener("click", function (e) {
+    if (e.target.id === "lightbox") closeLightbox();
+  });
+  document.getElementById("manual-copy-close").addEventListener("click", function () {
+    document.getElementById("manual-copy").classList.remove("open");
+  });
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape") {
+      closeLightbox();
+      document.getElementById("manual-copy").classList.remove("open");
+    }
+  });
+
+  render();
+}
+
+if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
+else init();
+</script>
+</body>
+</html>
