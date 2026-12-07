@@ -143,7 +143,14 @@
   .btn-messenger { background: var(--messenger); }
   .btn-copy { background: var(--beige); color: var(--text); border: 1px solid #e3d6c8; }
   .btn:disabled { background: #d9d6d3; color: #8a8583; cursor: not-allowed; border-color: transparent; }
-  .order-note { font-size: 12px; color: var(--muted); margin: 0; text-align: center; }
+  .order-note {
+    font-size: 14px; color: var(--muted); margin: 0 0 14px; text-align: center;
+    background: var(--beige); border-radius: 12px; padding: 10px 14px;
+  }
+  .btn-link {
+    display: block; width: 100%; min-height: 44px; border: 0; background: none; cursor: pointer;
+    color: var(--muted); font-size: 14px; text-decoration: underline; padding: 6px;
+  }
 
   .empty { text-align: center; color: var(--muted); padding: 30px 10px; grid-column: 1 / -1; }
 
@@ -167,11 +174,12 @@
 
   /* ---------- Toast & copy fallback ---------- */
   .toast {
-    position: fixed; left: 50%; bottom: 20px; transform: translateX(-50%) translateY(150%);
+    position: fixed; left: 50%; bottom: 20px; transform: translateX(-50%) translateY(calc(100% + 40px));
     background: var(--text); color: var(--white); padding: 12px 18px; border-radius: 12px; z-index: 200;
-    font-size: 15px; max-width: calc(100% - 32px); text-align: center; transition: transform .25s ease;
+    font-size: 15px; max-width: calc(100% - 32px); text-align: center;
+    visibility: hidden; transition: transform .25s ease, visibility 0s linear .25s;
   }
-  .toast.show { transform: translateX(-50%) translateY(0); }
+  .toast.show { transform: translateX(-50%) translateY(0); visibility: visible; transition: transform .25s ease; }
   .toast.error { background: #a8323e; }
   .manual-copy {
     position: fixed; inset: 0; z-index: 150; background: rgba(40,30,30,0.8); display: none;
@@ -284,6 +292,7 @@
       </div>
     </section>
 
+    <p class="order-note">Сайтът само отваря чата. Провери текста и натисни Изпрати. На някои устройства текстът може да не се попълни автоматично – тогава го постави (вече е копиран).</p>
     <p id="result-count" class="result-count" aria-live="polite"></p>
     <section id="catalog" class="catalog" aria-label="Каталог"></section>
   </div>
@@ -564,7 +573,20 @@ function openViber(text) {
   document.addEventListener("visibilitychange", onHide);
 }
 
+// Линк към конкретна дреха: https://.../#5 отваря голямата снимка на № 5.
+function itemUrl(id) {
+  return siteBase() + "/#" + id;
+}
+
 function handleOrder(action, id) {
+  if (action === "link") {
+    const url = itemUrl(id);
+    copyText(url).then(function (ok) {
+      if (ok) showToast("Линкът е копиран: " + url);
+      else openManualCopy(url);
+    });
+    return;
+  }
   const result = buildOrderMessage(id);
   if (!result.ok) {
     showToast(result.error, true);
@@ -670,10 +692,12 @@ function buildOrderButtons(p) {
     b.disabled = !canOrder;
     box.appendChild(b);
   });
-  if (canOrder) {
-    box.appendChild(el("p", "order-note",
-      "Сайтът само отваря чата. Провери текста и натисни Изпрати. На някои устройства текстът може да не се попълни автоматично - тогава го постави (вече е копиран)."));
-  }
+  // Линк към тази дреха (за пращане на клиент).
+  const link = el("button", "btn-link", "🔗 Копирай линк към тази дреха");
+  link.type = "button";
+  link.dataset.action = "link";
+  link.dataset.id = String(p.id);
+  box.appendChild(link);
   return box;
 }
 
@@ -840,7 +864,29 @@ function setBackgroundInert(on) {
   });
 }
 
-function openLightbox(id) {
+function hashId() {
+  const m = /^#(\d{1,4})$/.exec(location.hash);
+  return m ? Number(m[1]) : null;
+}
+
+// Маха "#5" от адреса, без нов запис в историята.
+function clearHash() {
+  if (location.hash) {
+    try { history.replaceState(null, "", location.pathname + location.search); } catch (e) {}
+  }
+}
+
+// Отваря/затваря голямата снимка според адреса (#5). fromUrl = дошли сме по линк.
+function syncFromUrl() {
+  const id = hashId();
+  if (id === null) { if (currentLightboxId !== null) hideLightbox(); return; }
+  if (id === currentLightboxId) return;
+  const exists = visibleEntries().some(function (e) { return e.product.id === id; });
+  if (!exists) { if (currentLightboxId !== null) hideLightbox(); clearHash(); return; } // няма такава дреха -> само каталогът
+  openLightbox(id, true);
+}
+
+function openLightbox(id, fromUrl) {
   // Взимаме актуалните данни по номер.
   const entry = visibleEntries().filter(function (e) { return e.product.id === id; })[0];
   if (!entry) return;
@@ -851,7 +897,7 @@ function openLightbox(id) {
   content.appendChild(buildOrderButtons(entry.product));
   if (currentLightboxId === null) {
     lastFocus = document.activeElement;
-    try { history.pushState({ emmaLightbox: id }, ""); } catch (e) {}
+    if (!fromUrl) { try { history.pushState({ emmaLightbox: id }, "", "#" + id); } catch (e) {} }
   }
   currentLightboxId = id;
   document.getElementById("lightbox").classList.add("open");
@@ -875,8 +921,9 @@ function hideLightbox() {
 // Затваряне от ×, Esc или клик отвън: връщаме и историята една стъпка назад.
 function closeLightbox() {
   if (currentLightboxId === null) return;
-  if (history.state && history.state.emmaLightbox) history.back(); // popstate ще извика hideLightbox
-  else hideLightbox();
+  if (history.state && history.state.emmaLightbox) { history.back(); return; } // popstate ще извика hideLightbox
+  hideLightbox();
+  clearHash(); // дошли сме по линк (#5): махаме номера от адреса
 }
 
 /* =====================================================================
@@ -941,7 +988,8 @@ function init() {
   document.getElementById("lightbox").addEventListener("click", function (e) {
     if (e.target.id === "lightbox") closeLightbox();
   });
-  window.addEventListener("popstate", function () { if (currentLightboxId !== null) hideLightbox(); });
+  window.addEventListener("popstate", syncFromUrl);
+  window.addEventListener("hashchange", syncFromUrl);
   document.getElementById("manual-copy-close").addEventListener("click", closeManualCopy);
   document.getElementById("manual-copy").addEventListener("click", function (e) {
     if (e.target.id === "manual-copy") closeManualCopy();
@@ -956,6 +1004,7 @@ function init() {
   });
 
   render();
+  syncFromUrl(); // линк към дреха: …/#5
 }
 
 if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
