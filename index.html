@@ -361,10 +361,7 @@ const products = [
   { id: 3, img: "images/03.jpg", price: 15.00, age: "8 г.", gender: "момче", status: "налично", brand: "GUESS" },
   { id: 4, img: "images/04.jpg", price: 10.00, age: "10-16 г.", gender: "момиче", status: "налично", brand: "Mayoral" },
   { id: 5, img: "images/05.jpg", price: 20.00, age: "18 г.", gender: "момче", status: "налично", brand: "" },
-  { id: 6, img: "images/06.jpg", price: 18.00, age: "10 г.", gender: "момиче", status: "налично", brand: "Mayoral" },
-  // № 7 и № 8: ЛИПСВАТ цена и възраст - показват се като грешни, докато не ги попълниш.
-  { id: 7, img: "images/07.jpg", price: null, age: "", gender: "момиче", status: "налично", brand: "Mayoral" },
-  { id: 8, img: "images/08.jpg", price: null, age: "", gender: "момиче", status: "налично", brand: "Mayoral" }
+  { id: 6, img: "images/06.jpg", price: 18.00, age: "10 г.", gender: "момиче", status: "налично", brand: "Mayoral" }
 ];
 
 /* =====================================================================
@@ -413,7 +410,7 @@ function formatPrice(price) {
 }
 
 /* =====================================================================
-   ВАЛИДАЦИЯ - нищо не се гадае. Грешен продукт = показва се като грешен.
+   ВАЛИДАЦИЯ - нищо не се гадае. Продукт с грешни/непълни данни НЕ се показва на сайта (само предупреждение в конзолата).
    ===================================================================== */
 function validateProduct(p) {
   const errors = [];
@@ -749,23 +746,21 @@ function applyFilters(entries) {
 function renderErrors(entries) {
   const box = document.getElementById("data-errors");
   const bad = entries.filter(function (e) { return e.errors.length; });
+  // Нищо не се показва на посетителите - грешните продукти просто се пропускат.
   box.textContent = "";
-  if (!bad.length) { box.hidden = true; return; }
-  box.hidden = false;
-  box.appendChild(el("b", "", "Внимание: " + bad.length + " продукт(а) с грешни данни в масива products. Те не могат да се поръчат."));
-  const ul = el("ul");
-  bad.forEach(function (e) {
-    const name = isValidId(e.product) ? "№ " + e.product.id : "Запис без валиден номер";
-    ul.appendChild(el("li", "", name + ": " + e.errors.join("; ")));
-  });
-  box.appendChild(ul);
-  if (window.console) console.warn("EMMA kids: грешни продукти", bad);
+  box.hidden = true;
+  if (bad.length && window.console) {
+    bad.forEach(function (e) {
+      const name = isValidId(e.product) ? "№ " + e.product.id : "Запис без валиден номер";
+      console.warn("EMMA kids: скрит продукт " + name + ": " + e.errors.join("; "));
+    });
+  }
 }
 
 function render() {
   const entries = validateAll(products);
   renderErrors(entries);
-  const list = applyFilters(entries);
+  const list = applyFilters(entries.filter(function (e) { return !e.errors.length; }));
   const catalog = document.getElementById("catalog");
   catalog.textContent = "";
   if (!list.length) {
