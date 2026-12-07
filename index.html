@@ -210,17 +210,8 @@
     padding: 6px 16px; background: var(--white); border-radius: 12px; box-shadow: 0 2px 8px rgba(120,90,80,0.10);
   }
   .brand-text { font-weight: 800; font-size: 20px; letter-spacing: 1px; color: var(--text); }
-  /* Надписите на марките в техните цветове (текст, не изтеглени файлове) */
-  .brand-mayoral {
-    font-family: "Trebuchet MS", "Segoe UI", Arial, sans-serif; text-transform: lowercase;
-    color: #0b3d91; font-size: 26px; font-weight: 700; letter-spacing: 0; line-height: 1;
-  }
-  .brand-guess {
-    display: inline-flex; align-items: flex-start; justify-content: center;
-    width: 92px; height: 46px; padding-top: 7px; background: #d0021b; color: #fff;
-    clip-path: polygon(0 0, 100% 0, 50% 100%);
-    font-family: Georgia, "Times New Roman", serif; font-size: 15px; font-weight: 700; letter-spacing: 2px; line-height: 1;
-  }
+  .brand img { display: block; height: 30px; width: auto; max-width: 150px; }
+  .brand-guess img { height: 22px; } /* словната марка GUESS е широка и ниска */
   .brands-footer { text-align: center; border-top: 1px solid #eadccd; padding-top: 16px; }
 
   noscript p { background: var(--beige); color: var(--text); padding: 12px; text-align: center; margin: 0; }
@@ -405,10 +396,11 @@ const products = [
 const VIBER_URL = "https://viber.click/359895768252";        // резерва (компютър / без приложение)
 const VIBER_APP = "viber://chat?number=%2B359895768252";      // отваря директно приложението Viber
 const MESSENGER_BASE = "https://m.me/emilia.kostova.5?text=";
-// Марки. Изписват се като цветни надписи (CSS класове .brand-mayoral / .brand-guess).
+// Марки. Логото е локален файл (images/logo-*.png|svg, само за обозначаване на марките).
+// Ако файлът не се зареди, вместо него се показва името като текст.
 const BRANDS = [
-  { name: "Mayoral" },
-  { name: "GUESS" }
+  { name: "Mayoral", logo: "images/logo-mayoral.png" },
+  { name: "GUESS", logo: "images/logo-guess.svg" }
 ];
 const AGE_OPTIONS = ["0-1 г.", "1-2 г.", "2-3 г.", "3-4 г.", "4-5 г.", "5-6 г.", "6-7 г.", "7-8 г."];
 const GENDERS = ["момче", "момиче"];
@@ -896,9 +888,16 @@ function buildAgeOptions() {
    МАРКИ - цветни надписи
    ===================================================================== */
 function buildBrand(brand) {
-  // Името на марката, изписано в нейните цветове (класът brand-mayoral / brand-guess).
-  const box = el("span", "brand");
-  box.appendChild(el("span", "brand-text brand-" + brand.name.toLowerCase(), brand.name));
+  const box = el("span", "brand brand-" + brand.name.toLowerCase());
+  const img = document.createElement("img");
+  img.alt = brand.name;
+  img.decoding = "async";
+  img.addEventListener("error", function () {
+    img.remove();
+    box.appendChild(el("span", "brand-text", brand.name)); // резерва: името като текст
+  });
+  img.src = brand.logo;
+  box.appendChild(img);
   return box;
 }
 
