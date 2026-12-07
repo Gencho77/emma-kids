@@ -221,6 +221,31 @@
     outline: 3px solid var(--blue-dark); outline-offset: 2px;
   }
   .photo:focus-visible { outline-offset: -4px; }
+
+  /* ---------- Опростяване (телефон): по-малко шум, дрехите се виждат по-рано ---------- */
+  .info { display: flex; flex-wrap: wrap; gap: 0 14px; align-items: baseline; }
+  .info .price-line { flex-basis: 100%; }
+  .info .price-line b { font-size: 22px; }
+  .btn-viber, .btn-messenger { min-height: 50px; font-size: 16px; }
+  .btn-copy { background: none; border: 0; color: var(--muted); font-weight: 600; font-size: 14px; text-decoration: underline; min-height: 40px; padding: 6px; }
+  .order-note { font-size: 13px; padding: 8px 12px; margin-bottom: 8px; }
+  @media (max-width: 599px) {
+    .header-inner { flex-direction: row; justify-content: space-between; padding: 8px 14px; gap: 8px; text-align: left; }
+    .motto { display: none; }
+    .logo { font-size: 24px; }
+    .phone { margin-top: 0; padding: 8px 12px; font-size: 14px; white-space: nowrap; }
+    .banner { padding: 14px 14px 16px; }
+    .banner h1 { font-size: 19px; margin-bottom: 4px; }
+    .banner > p { font-size: 14px; }
+    .brands-banner { margin-top: 10px; }
+    .brands-banner .brands-title { display: none; }
+    .brands-banner .brand { height: 40px; min-width: 100px; padding: 4px 12px; }
+    .brands-banner .brand img { height: 24px; }
+    .filters { grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 12px; padding: 10px; }
+    .filters .gender-buttons, .filters > div:last-child { grid-column: 1 / -1; }
+    .filters label { font-size: 12px; margin-bottom: 0; }
+    .gender-buttons button { min-height: 42px; padding: 8px 4px; }
+  }
   @media (prefers-reduced-motion: reduce) { .toast { transition: none; } }
 
   /* ---------- По-големи екрани ---------- */
@@ -295,7 +320,7 @@
       </div>
     </section>
 
-    <p class="order-note">Сайтът само отваря чата. Провери текста и натисни Изпрати. На някои устройства текстът може да не се попълни автоматично – тогава го постави (вече е копиран).</p>
+    <p class="order-note">Натисни „Поръчай“ – отваря се чат със съобщението. Остава да натиснеш Изпрати. Ако текстът не се появи, постави го – вече е копиран.</p>
     <p id="result-count" class="result-count" aria-live="polite"></p>
     <section id="catalog" class="catalog" aria-label="Каталог"></section>
   </div>
