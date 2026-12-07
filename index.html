@@ -187,6 +187,9 @@
   }
   .manual-copy.open { display: flex; }
   .manual-copy-box { background: var(--white); border-radius: var(--radius); padding: 16px; width: 100%; max-width: 480px; }
+  .manual-copy-box .btn { text-decoration: none; margin-top: 10px; }
+  .messenger-steps { margin: 6px 0 4px; padding-left: 22px; font-size: 16px; }
+  .messenger-steps li { margin: 4px 0; }
   .manual-copy-box textarea { width: 100%; min-height: 110px; font-size: 16px; border-radius: 10px; border: 1px solid #e3d6c8; padding: 10px; }
 
   /* ---------- Footer ---------- */
@@ -342,6 +345,20 @@
     <p><b>Автоматичното копиране не сработи.</b> Задръж върху текста, избери „Копирай“ и го постави във Viber / Messenger.</p>
     <textarea id="manual-copy-text" readonly></textarea>
     <button type="button" class="btn btn-copy" id="manual-copy-close" style="margin-top:10px">Затвори</button>
+  </div>
+</div>
+
+<div id="messenger-help" class="manual-copy" role="dialog" aria-modal="true" aria-labelledby="messenger-help-title">
+  <div class="manual-copy-box">
+    <p id="messenger-help-title"><b id="messenger-help-status">✅ Съобщението е копирано.</b></p>
+    <ol class="messenger-steps">
+      <li>Натисни „Отвори Messenger“.</li>
+      <li>Задръж пръст в полето за писане и избери „Постави“.</li>
+      <li>Натисни Изпрати.</li>
+    </ol>
+    <textarea id="messenger-help-text" readonly hidden></textarea>
+    <a id="messenger-help-open" class="btn btn-messenger" href="#" rel="noopener">Отвори Messenger</a>
+    <button type="button" class="btn-link" id="messenger-help-close">Отказ</button>
   </div>
 </div>
 
@@ -523,6 +540,16 @@ function legacyCopy(text) {
   return ok;
 }
 
+// Копира веднага (синхронно, още в самия клик). Връща true/false.
+function copyNow(text) {
+  if (legacyCopy(text)) return true;
+  if (navigator.clipboard && window.isSecureContext) {
+    navigator.clipboard.writeText(text).catch(function () {});
+    return true; // най-вероятно ще успее; ако не - текстът се вижда в прозореца
+  }
+  return false;
+}
+
 // Връща Promise<boolean>. Никога не хвърля грешка.
 function copyText(text) {
   if (navigator.clipboard && window.isSecureContext) {
@@ -602,13 +629,45 @@ function handleOrder(action, id) {
     return;
   }
 
-  // Viber и Messenger: първо копираме същия текст като резерва, после отваряме чата.
-  // window.open се вика синхронно в клика, за да не го блокира браузърът.
+  if (action === "messenger") {
+    // Messenger не попълва текста сам (за личен профил). Затова: копираме веднага,
+    // казваме какво да направи и чак тогава човекът сам отваря чата с бутона.
+    openMessengerHelp(text);
+    return;
+  }
+
+  // Viber: първо копираме същия текст като резерва, после отваряме чата.
   copyText(text).then(function (ok) {
     if (ok) showToast("Текстът е копиран. Ако не се появи в чата, постави го и натисни Изпрати.");
   });
   if (action === "viber") openViber(text);
-  else if (action === "messenger") openChat(messengerUrl(text));
+}
+
+let messengerFocus = null;
+function openMessengerHelp(text) {
+  const ok = copyNow(text);
+  const box = document.getElementById("messenger-help");
+  const ta = document.getElementById("messenger-help-text");
+  const link = document.getElementById("messenger-help-open");
+  document.getElementById("messenger-help-status").textContent = ok
+    ? "✅ Съобщението е копирано."
+    : "Копирай този текст (задръж върху него и избери „Копирай“):";
+  ta.value = text;
+  ta.hidden = ok;
+  link.href = messengerUrl(text);
+  if (isMobile()) link.removeAttribute("target"); else link.target = "_blank";
+  messengerFocus = document.activeElement;
+  box.classList.add("open");
+  link.focus();
+  if (!ok) { ta.focus(); ta.select(); }
+}
+
+function closeMessengerHelp() {
+  const box = document.getElementById("messenger-help");
+  if (!box.classList.contains("open")) return false;
+  box.classList.remove("open");
+  if (messengerFocus && messengerFocus.focus && document.contains(messengerFocus)) messengerFocus.focus();
+  return true;
 }
 
 /* =====================================================================
@@ -991,13 +1050,21 @@ function init() {
   window.addEventListener("popstate", syncFromUrl);
   window.addEventListener("hashchange", syncFromUrl);
   document.getElementById("manual-copy-close").addEventListener("click", closeManualCopy);
+  document.getElementById("messenger-help-close").addEventListener("click", closeMessengerHelp);
+  document.getElementById("messenger-help").addEventListener("click", function (e) {
+    if (e.target.id === "messenger-help") closeMessengerHelp();
+  });
+  // След отварянето на Messenger прозорецът с инструкции се затваря сам.
+  document.getElementById("messenger-help-open").addEventListener("click", function () {
+    setTimeout(closeMessengerHelp, 300);
+  });
   document.getElementById("manual-copy").addEventListener("click", function (e) {
     if (e.target.id === "manual-copy") closeManualCopy();
   });
   document.addEventListener("keydown", function (e) {
     if (e.key === "Escape") {
       // Първо най-горният прозорец.
-      if (!closeManualCopy()) closeLightbox();
+      if (!closeManualCopy() && !closeMessengerHelp()) closeLightbox();
       return;
     }
     trapFocus(e);
