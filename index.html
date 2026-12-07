@@ -201,12 +201,11 @@
   .brands-title { margin: 0 0 8px; font-size: 13px; color: var(--muted); text-transform: uppercase; letter-spacing: 1px; }
   .brand-list { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
   .brand {
-    display: inline-flex; align-items: center; justify-content: center; min-width: 120px; height: 52px;
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-width: 120px; height: 52px;
     padding: 6px 16px; background: var(--white); border-radius: 12px; box-shadow: 0 2px 8px rgba(120,90,80,0.10);
   }
-  .brand img { display: none; max-height: 38px; max-width: 140px; width: auto; object-fit: contain; }
-  .brand.has-logo img { display: block; }
-  .brand.has-logo .brand-text { display: none; }
+  .brand img { display: none; max-height: 30px; max-width: 70px; width: auto; object-fit: contain; }
+  .brand.has-logo img { display: block; } /* логото е ПРЕД името, името остава */
   .brand-text { font-weight: 800; font-size: 20px; letter-spacing: 1px; color: var(--text); }
   .brands-footer { text-align: center; border-top: 1px solid #eadccd; padding-top: 16px; }
 
@@ -804,16 +803,16 @@ function buildAgeOptions() {
 function buildBrand(brand) {
   const box = el("span", "brand");
   const text = el("span", "brand-text", brand.name);
-  box.appendChild(text);
   const img = document.createElement("img");
-  img.alt = brand.name;
+  img.alt = "";
   img.decoding = "async";
   img.addEventListener("load", function () {
     if (img.naturalWidth > 0) box.classList.add("has-logo");
   });
   img.addEventListener("error", function () { box.classList.remove("has-logo"); img.remove(); });
   img.src = brand.logo;
-  box.appendChild(img);
+  box.appendChild(img);   // първо логото
+  box.appendChild(text);  // после името
   return box;
 }
 
